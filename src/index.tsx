@@ -137,11 +137,11 @@ function Dashboard() {
         '/apis/tenancy.re8ch.com/v1alpha1/tenants','/apis/tenancy.re8ch.com/v1alpha1/tenantidentitybindings','/apis/tenancy.re8ch.com/v1alpha1/tenantgrants',
         '/apis/finops.re8ch.com/v1alpha1/clusterregistrations','/api/v1/namespaces','/apis/apps/v1/deployments','/apis/apps/v1/statefulsets','/apis/apps/v1/daemonsets',
         '/apis/batch/v1/jobs','/apis/batch/v1/cronjobs','/apis/nuclio.io/v1beta1/nucliofunctions','/apis/tenancy.re8ch.com/v1alpha1/tenantserviceinstances',
-        '/apis/finops.re8ch.com/v1alpha1/clusterconnections','/apis/finops.re8ch.com/v1alpha1/consumptionbindings','/apis/finops.re8ch.com/v1alpha1/consumables',
+        '/apis/finops.re8ch.com/v1alpha1/consumptionbindings','/apis/finops.re8ch.com/v1alpha1/consumables',
         '/apis/tenancy.re8ch.com/v1alpha1/tenantresourceclaims','/api/v1/resourcequotas','/api/v1/nodes','/apis/events.k8s.io/v1/events','/api/v1/pods','/api/v1/persistentvolumeclaims',
       ];
       const kubeResults=await Promise.all(paths.map(optionalApiList));
-      const [tenantObjects, identityObjects, grantObjects, registrations, namespaceObjects, deployments, statefulSets, daemonSets, jobs, cronJobs, nuclioFunctions, instances, clusterConnections, bindings, consumableObjects, claims, quotas, nodeObjects, events, podObjects, pvcObjects]=kubeResults.map(result=>result.items);
+      const [tenantObjects, identityObjects, grantObjects, registrations, namespaceObjects, deployments, statefulSets, daemonSets, jobs, cronJobs, nuclioFunctions, instances, bindings, consumableObjects, claims, quotas, nodeObjects, events, podObjects, pvcObjects]=kubeResults.map(result=>result.items);
       setSourceErrors([...new Set([...metricResults.map(x=>x.error),...kubeResults.map(x=>x.error)].filter(Boolean))]);
       const typedWorkloads = [
         ...deployments.map(x=>({...x,kind:'Deployment'})), ...statefulSets.map(x=>({...x,kind:'StatefulSet'})),
